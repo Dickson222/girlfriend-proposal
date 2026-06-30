@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>I have a question for you 🌹</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init('KdXqhez1741Nsr0lv');</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: #FFF0F5;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  .page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hidden { display: none !important; }
+
+  /* floating petals background */
+  .petal {
+    position: fixed;
+    font-size: 18px;
+    opacity: 0.25;
+    animation: drift linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes drift {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.25; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .content { position: relative; z-index: 1; width: 100%; max-width: 480px; margin: 0 auto; }
+
+  .rose { font-size: 56px; display: block; margin-bottom: 1rem; animation: sway 2.8s ease-in-out infinite; }
+  @keyframes sway { 0%,100%{transform:rotate(-7deg) scale(1)} 50%{transform:rotate(7deg) scale(1.1)} }
+
+  .big-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #72243E;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .sub {
+    font-size: 15px;
+    color: #993556;
+    margin-bottom: 1.75rem;
+    line-height: 1.75;
+  }
+
+  .poem-card {
+    background: #fff;
+    border: 1px solid #F4C0D1;
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    margin: 0 0 2rem;
+    text-align: left;
+  }
+  .poem-line {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #72243E;
+    line-height: 2.1;
+    display: block;
+  }
+  .poem-author {
+    display: block;
+    font-size: 12px;
+    color: #ED93B1;
+    margin-top: 12px;
+    text-align: right;
+    letter-spacing: 0.05em;
+  }
+
+  .question {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #D4537E;
+    margin-bottom: 1.75rem;
+  }
+
+  .btn-yes {
+    background: #D4537E;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 50px;
+    font-size: 18px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(212,83,126,0.35);
+  }
+  .btn-yes:hover { transform: scale(1.07); box-shadow: 0 6px 24px rgba(212,83,126,0.45); }
+  .btn-yes:active { transform: scale(0.97); }
+
+  .no-hint { font-size: 12px; color: #ED93B1; margin-top: 0.6rem; }
+
+  .btn-no {
+    position: fixed;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #888780;
+    border: 1px solid #D3D1C7;
+    border-radius: 50px;
+    padding: 10px 24px;
+    cursor: pointer;
+    z-index: 999;
+    transition: none;
+  }
+
+  /* Page 2 */
+  .form-card {
+    background: #fff;
+    border: 1px solid #F4C0D1;
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    width: 100%;
+    max-width: 420px;
+    text-align: left;
+  }
+  .flabel {
+    font-size: 13px;
+    color: #993556;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 500;
+  }
+  .fgroup { margin-bottom: 1rem; }
+  .finput {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid #F4C0D1;
+    background: #FFF8FB;
+    color: #3a1a26;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+  }
+  .finput:focus { outline: none; border-color: #D4537E; background: #fff; }
+  textarea.finput { resize: none; }
+
+  .btn-submit {
+    width: 100%;
+    background: #D4537E;
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.25rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(212,83,126,0.3);
+  }
+  .btn-submit:hover { transform: scale(1.02); }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .status-msg { margin-top: 0.75rem; font-size: 13px; color: #993556; text-align: center; min-height: 18px; }
+
+  /* Success */
+  .success-wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+  .success-icon { font-size: 60px; animation: sway 2.8s ease-in-out infinite; }
+  .success-title { font-family: 'Playfair Display', serif; font-size: 26px; color: #72243E; }
+  .success-sub { font-size: 15px; color: #993556; line-height: 1.7; max-width: 320px; }
+
+  /* Sparkles */
+  .sparkle { font-size: 26px; animation: floatUp 2s ease-in forwards; position: fixed; pointer-events: none; z-index: 9999; }
+  @keyframes floatUp { 0%{opacity:1;transform:translateY(0) scale(1)} 100%{opacity:0;transform:translateY(-140px) scale(0.3)} }
+
+  @media (max-width: 480px) {
+    .big-title { font-size: 22px; }
+    .poem-line { font-size: 14px; }
+    .question { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1: Proposal -->
+<div id="page1" class="page">
+  <div class="content">
+    <span class="rose">🌹</span>
+    <h1 class="big-title">Can I ask you something, my queen? 🥺</h1>
+    <p class="sub">There are a million words in this world,<br>but none enough to say how I feel about you.</p>
+
+    <div class="poem-card">
+      <span class="poem-line">In a world full of noise, you are my peace,</span>
+      <span class="poem-line">The reason my restless heart found release.</span>
+      <span class="poem-line">Your smile is the sunrise I wake up to see,</span>
+      <span class="poem-line">My love, will you officially be with me?</span>
+      <span class="poem-line" style="margin-top:10px;">I promise to cherish every laugh, every tear,</span>
+      <span class="poem-line">To be your safe place, your home, always near.</span>
+      <span class="poem-line">So here I am, with my whole heart on the line —</span>
+      <span class="poem-line">My queen, will you agree to be mine? 💕</span>
+      <span class="poem-author">— written just for you</span>
+    </div>
+
+    <p class="question">Will you be my girlfriend? 🌸</p>
+
+    <button class="btn-yes" onclick="sayYes()">Yes, absolutely! 🥰</button>
+    <p class="no-hint">↑ The only right answer</p>
+  </div>
+
+  <button class="btn-no" id="noBtn" onmouseenter="runAway()" onclick="runAway()">No 😐</button>
+</div>
+
+<!-- Page 2: Date Planner -->
+<div id="page2" class="page hidden">
+  <div class="content">
+
+    <div id="form-section">
+      <span style="font-size:42px;display:block;margin-bottom:1rem;animation:sway 2.8s ease-in-out infinite;">💞</span>
+      <h2 class="big-title">She said YES!!! 😭🎉</h2>
+      <p class="sub" style="margin-bottom:1.5rem;">Now let's plan our first date.<br>Fill in the details and he'll know right away. 💌</p>
+
+      <div class="form-card">
+        <div class="fgroup">
+          <label class="flabel">👤 Your name</label>
+          <input type="text" class="finput" id="inp-name" placeholder="e.g. Amara, my love..." />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">📅 Pick a date</label>
+          <input type="date" class="finput" id="inp-date" />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">🕐 Pick a time</label>
+          <input type="time" class="finput" id="inp-time" />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">📍 Location / venue</label>
+          <input type="text" class="finput" id="inp-location" placeholder="e.g. The Yellow Chilli, Lekki..." />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">💌 Anything to add? (optional)</label>
+          <textarea class="finput" id="inp-note" rows="2" placeholder="e.g. I'll wear something special for you 💕"></textarea>
+        </div>
+        <button class="btn-submit" id="submitBtn" onclick="submitDate()">Send it to him 💌</button>
+        <p class="status-msg" id="status-msg"></p>
+      </div>
+    </div>
+
+    <div id="success-section" class="hidden success-wrap">
+      <span class="success-icon">🎊</span>
+      <p class="success-title">It's a date, my love! 💕</p>
+      <p class="success-sub" id="date-summary"></p>
+      <p style="font-size:13px;color:#ED93B1;margin-top:0.5rem;">He already knows. See you soon 🌹</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const noMessages = ['No 😐','Nope!','Try again 😅','Still no? 😂','Nice try!','Run! 🏃','Too slow! 💨','Not happening!','Give up! 😭','Never! 💅'];
+  let noCount = 0;
+  const noBtn = document.getElementById('noBtn');
+
+  function placeNoBtn(){
+    const margin = 60;
+    const x = margin + Math.random() * (window.innerWidth - margin * 2 - noBtn.offsetWidth);
+    const y = margin + Math.random() * (window.innerHeight - margin * 2 - noBtn.offsetHeight);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  function runAway(){
+    placeNoBtn();
+    noBtn.textContent = noMessages[noCount % noMessages.length];
+    noCount++;
+  }
+
+  placeNoBtn();
+
+  function sayYes(){
+    document.getElementById('page1').classList.add('hidden');
+    document.getElementById('page2').classList.remove('hidden');
+    noBtn.style.display = 'none';
+    spawnSparkles(16);
+  }
+
+  function spawnSparkles(count){
+    const emojis = ['💕','✨','🌸','💖','🎀','💗','🌺','💞','🌹','🎊','⭐','🥰'];
+    for(let i=0;i<count;i++){
+      setTimeout(()=>{
+        const el = document.createElement('span');
+        el.className = 'sparkle';
+        el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left = (5+Math.random()*90)+'vw';
+        el.style.top = (30+Math.random()*60)+'vh';
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(), 2100);
+      }, i*130);
+    }
+  }
+
+  async function submitDate(){
+    const name = document.getElementById('inp-name').value.trim();
+    const date = document.getElementById('inp-date').value;
+    const time = document.getElementById('inp-time').value;
+    const location = document.getElementById('inp-location').value.trim();
+    const note = document.getElementById('inp-note').value.trim();
+    const statusEl = document.getElementById('status-msg');
+
+    if(!name||!date||!time||!location){
+      statusEl.textContent = 'Please fill in your name, date, time, and location 💕';
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending... 💌';
+    statusEl.textContent = '';
+
+    const d = new Date(date+'T'+time);
+    const formatted = d.toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const timeFormatted = d.toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'});
+
+    try {
+      await emailjs.send('service_7mc1glw', 'template_2g04c5p', {
+        to_email: 'aderid501@gmail.com',
+        subject: '💌 She Said YES! Your Date Details Are In 🌹',
+        from_name: name,
+        date: formatted,
+        time: timeFormatted,
+        location: location,
+        note: note || 'None',
+        message: `💌 SHE SAID YES!\n\nHey! She agreed to be your girlfriend! Here are the date details:\n\n👤 Name: ${name}\n📅 Date: ${formatted}\n🕐 Time: ${timeFormatted}\n📍 Location: ${location}\n💬 Note: ${note || 'None'}\n\nDon't keep her waiting. She's yours now 🌹\n\n— Your little website 💕`
+      });
+
+      document.getElementById('date-summary').textContent =
+        formatted + ' at ' + timeFormatted + ' — ' + location + (note ? ' · ' + note : '');
+      document.getElementById('form-section').classList.add('hidden');
+      const suc = document.getElementById('success-section');
+      suc.classList.remove('hidden');
+      suc.style.display = 'flex';
+      spawnSparkles(20);
+    } catch(err) {
+      btn.disabled = false;
+      btn.textContent = 'Send it to him 💌';
+      statusEl.textContent = 'Something went wrong, please try again 💕';
+      console.error(err);
+    }
+  }
+
+  /* floating petals */
+  const petalEmojis = ['🌸','🌺','💮','🌹'];
+  for(let i=0;i<12;i++){
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    p.style.left = (Math.random()*100)+'vw';
+    p.style.animationDuration = (8+Math.random()*10)+'s';
+    p.style.animationDelay = (Math.random()*10)+'s';
+    p.style.fontSize = (12+Math.random()*14)+'px';
+    document.body.appendChild(p);
+  }
+</script>
+</body>
+</html>
